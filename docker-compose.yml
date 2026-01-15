@@ -1,0 +1,32 @@
+services:
+  # Servicio 1: Tu aplicación Angular
+  backend:
+    image: mi-angular-app
+    container_name: angular-app
+    ports:
+      - "4200:4200"
+    environment:
+      - NODE_ENV=production
+      - WEATHER_API_KEY=${WEATHER_API_KEY}
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  # Servicio 2: NGINX Reverse Proxy
+  reverse-proxy:
+    image: nginx:latest
+    container_name: nginx-proxy
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - backend
+    networks:
+      - app-network
+    restart: unless-stopped
+
+# Red interna donde se comunican los contenedores
+networks:
+  app-network:
+    driver: bridge

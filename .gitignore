@@ -1,0 +1,12 @@
+# Variables de entorno (NUNCA subir a Git)
+.env
+.env.local
+
+# Otros
+node_modules/
+*.log
+dist/
+.DS_Store
+
+.github/
+.tutor_progress/
